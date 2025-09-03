@@ -1,0 +1,16 @@
+﻿using StudentManagementSystem.Models;
+
+namespace StudentManagementSystem.Interfaces
+{
+    public interface IStudentRepository
+    {
+            Task<IEnumerable<Student>> GetAllAsync();
+            Task<Student?> GetByIdAsync(int id);
+            Task<Student> CreateAsync(Student student);
+            Task<Student?> UpdateAsync(int id, Student student);
+            Task<bool> DeleteAsync(int id);
+            Task<bool> EmailExistsAsync(string email);
+            Task<bool> EmailExistsForOtherStudentAsync(int id, string email);
+        }
+    }
+
