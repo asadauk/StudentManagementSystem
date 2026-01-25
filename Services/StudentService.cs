@@ -2,6 +2,7 @@
 using StudentManagementSystem.Models;
 using StudentManagementSystem.Dto;
 using StudentManagementSystem.Interfaces;
+using StudentManagementSystem.Exceptions;
 
 namespace StudentManagementSystem.Services
 {
@@ -35,10 +36,11 @@ namespace StudentManagementSystem.Services
                 // Check if email already exists
                 if (await _studentRepository.EmailExistsAsync(createStudentDto.Email))
                 {
-                    throw new ArgumentException("Email already exists for another student.");
-                }
+                throw new BadRequestException("enter the correct email");
 
-                var student = _mapper.Map<Student>(createStudentDto);
+            }
+
+            var student = _mapper.Map<Student>(createStudentDto);
                 var createdStudent = await _studentRepository.CreateAsync(student);
                 return _mapper.Map<StudentDto>(createdStudent);
             }
@@ -48,10 +50,11 @@ namespace StudentManagementSystem.Services
                 // Check if email exists for another student
                 if (await _studentRepository.EmailExistsForOtherStudentAsync(id, updateStudentDto.Email))
                 {
-                    throw new ArgumentException("Email already exists for another student.");
-                }
+                throw new BadRequestException("Email not found enter valid email");
 
-                var student = _mapper.Map<Student>(updateStudentDto);
+            }
+
+            var student = _mapper.Map<Student>(updateStudentDto);
                 var updatedStudent = await _studentRepository.UpdateAsync(id, student);
                 return updatedStudent == null ? null : _mapper.Map<StudentDto>(updatedStudent);
             }

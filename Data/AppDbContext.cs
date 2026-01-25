@@ -7,71 +7,110 @@ namespace StudentManagementSystem.Data
         public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
 
         public DbSet<Student> Students { get; set; }
-        public DbSet<User> Users { get; set; } // Added for authentication
+        public DbSet<User> Users { get; set; }// Added for authentication
+        public DbSet<Course> Courses { get; set; }
+        public DbSet<Attendance> Attendances { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
 
-            // Use FIXED datetime values, not DateTime.UtcNow
+            // =======================
+            // STUDENT CONFIGURATION
+            // =======================
+            modelBuilder.Entity<Student>(entity =>
+            {
+                entity.HasKey(s => s.Id);
+
+                entity.Property(s => s.Name)
+                      .IsRequired()
+                      .HasMaxLength(100);
+
+                entity.Property(s => s.Email)
+                      .IsRequired()
+                      .HasMaxLength(150);
+
+                entity.HasIndex(s => s.Email)
+                      .IsUnique();
+            });
+
+            // =======================
+            // COURSE CONFIGURATION
+            // =======================
+            modelBuilder.Entity<Course>(entity =>
+            {
+                entity.HasKey(c => c.Id);
+
+                entity.Property(c => c.Name)
+                      .IsRequired()
+                      .HasMaxLength(100);
+
+                entity.Property(c => c.Code)
+                      .IsRequired()
+                      .HasMaxLength(20);
+
+                entity.HasIndex(c => c.Code)
+                      .IsUnique();
+            });
+
+            // =======================
+            // USER CONFIGURATION
+            // =======================
+            modelBuilder.Entity<User>(entity =>
+            {
+                entity.HasKey(u => u.Id);
+
+                entity.Property(u => u.Username)
+                      .IsRequired()
+                      .HasMaxLength(50);
+
+                entity.Property(u => u.Email)
+                      .IsRequired()
+                      .HasMaxLength(150);
+
+                entity.HasIndex(u => u.Username)
+                      .IsUnique();
+
+                entity.HasIndex(u => u.Email)
+                      .IsUnique();
+            });
+
+        modelBuilder.Entity<Attendance>()
+    .HasOne(a => a.Student)
+    .WithMany()
+    .HasForeignKey(a => a.StudentId);
+
+            modelBuilder.Entity<Attendance>()
+                .HasIndex(a => new { a.StudentId, a.Date })
+                .IsUnique();
+
+            // =======================
+            // OPTIONAL SEED DATA
+            // =======================
             var fixedDate = new DateTime(2024, 1, 1, 0, 0, 0, DateTimeKind.Utc);
 
-            // Seed Students
             modelBuilder.Entity<Student>().HasData(
                 new Student
                 {
                     Id = 1,
                     Name = "John Doe",
-                    Email = "john12@gmail.com",
-                    Department = "Computer Science",
-                    EnrollmentYear = 2020,
-                    CreatedAt = fixedDate
-                },
-                new Student
-                {
-                    Id = 2,
-                    Name = "Jane Smith",
-                    Email = "smith19@gmail.com",
-                    Department = "Electrical Engineering",
+                    Email = "john@gmail.com",
+                    Course = "Computer Science",
                     EnrollmentYear = 2022,
                     CreatedAt = fixedDate
-                },
-                new Student
-                {
-                    Id = 3,
-                    Name = "Bob Johnson",
-                    Email = "johnson11@gmail.com",
-                    Department = "Mechanical Engineering",
-                    EnrollmentYear = 2024,
-                    CreatedAt = fixedDate
                 }
             );
 
-            // Seed Admin User (password: admin123)
-            modelBuilder.Entity<User>().HasData(
-                new User
+            modelBuilder.Entity<Course>().HasData(
+                new Course
                 {
                     Id = 1,
-                    Username = "admin",
-                    Email = "admin@school.com",
-                    PasswordHash = BCrypt.Net.BCrypt.HashPassword("admin123"), // Hashed password
-                    Role = "Admin",
+                    Name = "jamson jan",
+                    Code = "ASP101",
+                    CreditHours = 3,
                     CreatedAt = fixedDate
                 }
             );
-
-            // Add unique constraints
-            modelBuilder.Entity<User>()
-                .HasIndex(u => u.Username)
-                .IsUnique();
-
-            modelBuilder.Entity<User>()
-                .HasIndex(u => u.Email)
-                .IsUnique();
-
-            modelBuilder.Entity<Student>()
-                .HasIndex(s => s.Email)
-                .IsUnique();
         }
     }
 }

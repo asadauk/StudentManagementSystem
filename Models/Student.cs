@@ -15,7 +15,7 @@ namespace StudentManagementSystem.Models
         public string Email { get; set; } = string.Empty;
 
         [Required, MaxLength(50)]
-        public string Department { get; set; } = string.Empty;
+        public string Course { get; set; } = string.Empty;
 
         [Range(2000, 2030)]
         public int EnrollmentYear { get; set; }

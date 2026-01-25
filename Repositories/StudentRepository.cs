@@ -44,7 +44,7 @@ namespace StudentManagementSystem.Repositories
 
                 existingStudent.Name = student.Name;
                 existingStudent.Email = student.Email;
-                existingStudent.Department = student.Department;
+                existingStudent.Course = student.Course;
                 existingStudent.EnrollmentYear = student.EnrollmentYear;
                 existingStudent.UpdatedAt = DateTime.UtcNow;
 

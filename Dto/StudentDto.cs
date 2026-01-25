@@ -8,9 +8,9 @@ namespace StudentManagementSystem.Dto
             public int Id { get; set; }
             public string Name { get; set; } = string.Empty;
             public string Email { get; set; } = string.Empty;
-            public string Department { get; set; } = string.Empty;
+            public string Course { get; set; } = string.Empty;
             public int EnrollmentYear { get; set; }
-            public DateTime CreatedAt { get; set; }
+           
         }
 
         public class CreateStudentDto
@@ -23,7 +23,7 @@ namespace StudentManagementSystem.Dto
             public string Email { get; set; } = string.Empty;
 
             [Required]
-            public string Department { get; set; } = string.Empty;
+            public string Course { get; set; } = string.Empty;
 
             [Required]
             [Range(2000, 2030)]
@@ -40,7 +40,7 @@ namespace StudentManagementSystem.Dto
             public string Email { get; set; } = string.Empty;
 
             [Required]
-            public string Department { get; set; } = string.Empty;
+            public string Course { get; set; } = string.Empty;
 
             [Required]
             [Range(2000, 2030)]
